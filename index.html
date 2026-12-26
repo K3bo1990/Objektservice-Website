@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AK Objektservice Saar | Hausmeister, Reinigung, Garten &amp; Entrümpelung</title>
+  <meta name="description" content="AK Objektservice in Völklingen, Saarbrücken &amp; Saarlouis: Zuverlässiger Hausmeisterservice, Treppenhausreinigung, Gartenpflege und Entrümpelungen zu transparenten Preisen." />
+  <style>
+    :root {
+      --bg: #242c38;
+      --bg-dark: #1c232d;
+      --card: #2d3645;
+      --text: #ffffff;
+      --muted: #cbd5e1;
+      --accent: #d67d35;
+      --accent-hover: #e58e45;
+      --accent-blue: #263c7a;
+      --border: #3d4859;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Nav */
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(28, 35, 45, 0.96);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 55px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-logo {
+      max-width: 340px;
+      width: 85%;
+      height: auto;
+      margin: 0 auto 24px;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(214, 125, 53, 0.16);
+      color: #f3a86a;
+      border: 1px solid rgba(214, 125, 53, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: var(--whatsapp);
+      color: #0b1910;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Price Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .price-highlight {
+      color: #f3a86a;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .price-note {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: var(--card);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 6px;
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: linear-gradient(145deg, var(--card), var(--bg-dark));
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 40px 28px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .contact-details {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Footer & Legal */
+    footer {
+      background: var(--bg-dark);
+      border-top: 4px solid var(--accent);
+      padding: 40px 0;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-bottom: 24px;
+    }
+
+    .legal-grid h4 {
+      color: var(--text);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 40px 0 38px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="logo.jpg" alt="AK Objektservice Logo" />
+        <div>AK <span>Objektservice</span> Saar</div>
+      </a>
+      <nav class="nav-links">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#preise">Preise</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#impressum">Impressum</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <img src="logo.jpg" alt="AK Objektservice – Hausmeister &amp; Reparatur · Entrümpelung" class="hero-logo" />
+        <div class="badge">Völklingen · Saarbrücken · Saarlouis</div>
+        <h1>Ihr zuverlässiger Partner rund um Haus, Garten &amp; Objekt</h1>
+        <p>
+          Ob regelmäßige Treppenhausreinigung, Gartenpflege, Entrümpelung oder Kleinreparaturen –
+          <strong>AK Objektservice</strong> packt sauber, zuverlässig und zu fairen Festpreisen an.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="https://wa.me/4915567790357?text=Hallo%20AK%20Objektservice%2C%20ich%20h%C3%A4tte%20eine%20Anfrage%20f%C3%BCr%3A%20" target="_blank" rel="noopener">
+            📲 Per WhatsApp anfragen
+          </a>
+          <a class="btn btn-accent" href="#preise">
+            Preise ansehen
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leistungen -->
+    <section id="leistungen">
+      <div class="container">
+        <div class="section-title">
+          <h2>Unsere Leistungen</h2>
+          <p>Alles aus einer Hand für Privatkunden, Eigentümer &amp; Hausverwaltungen</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>🧹 Reinigung &amp; Objektpflege</h3>
+            <p>Treppenhausreinigung, Kehrdienste, Mülltonnenservice und regelmäßige Objektkontrollen für Mehrfamilienhäuser und Gewerbe.</p>
+          </div>
+          <div class="card">
+            <h3>🌿 Garten &amp; Außenanlagen</h3>
+            <p>Rasenmähen, Heckenschnitt, Unkrautentfernung, Laub beseitigen und Hochdruckreinigung von Wegen und Terrassen.</p>
+          </div>
+          <div class="card">
+            <h3>📦 Entrümpelung</h3>
+            <p>Schnelle, besenreine Räumung von Kellern, Garagen, Dachböden oder kompletten Wohnungen inkl. fachgerechter Entsorgung.</p>
+          </div>
+          <div class="card">
+            <h3>🔧 Kleinreparaturen</h3>
+            <p>Praktische Instandhaltungen, Möbelaufbau und kleinere Reparaturen rund um Haus, Wohnung und Hof.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preise -->
+    <section id="preise">
+      <div class="container">
+        <div class="section-title">
+          <h2>Transparente Richtpreise</h2>
+          <p>Klare Ansagen ohne versteckte Kosten – für größere Projekte gerne zum verbindlichen Festpreis</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Leistungskategorie</th>
+                <th>Typische Aufgaben</th>
+                <th>Richtpreis (Netto)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Standard-Objektpflege &amp; Reinigung</strong></td>
+                <td>Treppenhausreinigung, Laub fegen, Kehrdienste, Objektkontrolle</td>
+                <td class="price-highlight">45 € / Std.</td>
+              </tr>
+              <tr>
+                <td><strong>Garten- &amp; Grünanlagenpflege</strong></td>
+                <td>Rasen mähen, Unkraut entfernen, Heckenschnitt, Hochdruckreinigung</td>
+                <td class="price-highlight">50 € – 55 € / Std.</td>
+              </tr>
+              <tr>
+                <td><strong>Handwerk &amp; Sonderleistungen</strong></td>
+                <td>Kleinreparaturen, Montagen, Entrümpelungen, Haushaltsauflösungen</td>
+                <td class="price-highlight">60 € / Std. (meist Festpreis)</td>
+              </tr>
+              <tr>
+                <td><strong>Dauerpflege / Hausmeister-Abo</strong></td>
+                <td>Monatliche Pauschalpakete für WEGs, Hausverwaltungen &amp; Gewerbe</td>
+                <td class="price-highlight">ab 250 € / Monat</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="price-note">
+          <strong>Anfahrt &amp; Hinweise:</strong> Anfahrtspauschale <strong>25 €</strong> (bis 15 km Umkreis), ab 16 km 0,70 €/km.
+          Mindestberechnung 1 Stunde pro Einsatz. Entsorgungsgebühren (Deponie/Grünabfall) nach Aufwand/Beleg; Sondermüll (z.&nbsp;B. Farben, Lacke, Reifen, Asbest, Elektroschrott) ausgeschlossen.
+          Alle genannten Preise verstehen sich als Netto-Richtwerte zzgl. gesetzlicher MwSt.
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Schnelles Festpreisangebot gewünscht?</h2>
+          <p>Schicken Sie uns einfach 2–3 Fotos und Ihre Adresse per WhatsApp – Sie erhalten zeitnah eine unverbindliche Rückmeldung.</p>
+          <a class="btn btn-primary" href="https://wa.me/4915567790357?text=Hallo%20AK%20Objektservice%2C%20hier%20sind%20Fotos%20und%20Infos%20zu%20meiner%20Anfrage%3A%20" target="_blank" rel="noopener">
+            📲 Jetzt per WhatsApp schreiben
+          </a>
+          <div class="contact-details">
+            <span>📞 Tel.: +49 155 67790357</span>
+            <span>✉️ E-Mail: <a href="mailto:info@ak-objektservice-saar.de">info@ak-objektservice-saar.de</a></span>
+            <span>📍 Einsatzgebiet: Völklingen &amp; ganzes Saarland</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="impressum">
+    <div class="container">
+      <div class="legal-grid">
+        <div>
+          <h4>Impressum</h4>
+          <p>
+            AK Objektservice<br />
+            Inhaber: Kevin Czibulka<br />
+            Lüderitzstr. 3<br />
+            66333 Völklingen<br />
+            Telefon: +49 155 67790357<br />
+            E-Mail: info@ak-objektservice-saar.de
+          </p>
+        </div>
+        <div>
+          <h4>Datenschutz-Hinweis</h4>
+          <p>
+            Diese Website verwendet keine Tracking-Cookies und keine Analyse-Tools.
+            Wenn Sie uns per E-Mail oder WhatsApp kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage verarbeitet.
+            Es gelten die jeweiligen Datenschutzbestimmungen von WhatsApp (Meta Platforms) bzw. Ihrem E-Mail-Anbieter.
+          </p>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2026 AK Objektservice Saar – Alle Rechte vorbehalten.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
